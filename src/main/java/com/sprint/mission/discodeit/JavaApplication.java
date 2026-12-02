@@ -7,9 +7,9 @@ import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.service.UserService;
-import com.sprint.mission.discodeit.service.jcf.JCFChannelService;
-import com.sprint.mission.discodeit.service.jcf.JCFMessageService;
-import com.sprint.mission.discodeit.service.jcf.JCFUserService;
+import com.sprint.mission.discodeit.service.file.FileChannelService;
+import com.sprint.mission.discodeit.service.file.FileMessageService;
+import com.sprint.mission.discodeit.service.file.FileUserService;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -21,7 +21,7 @@ public class JavaApplication {
     public static void main(String[] args){
         //user
         //user
-        UserService userService = new JCFUserService();
+        UserService userService = new FileUserService();
 
         User woody = userService.create("woody", "woody@codeit.com", "woody1234");
         userService.create("buzz", "buzz@codeit.com", "buzz1234");
@@ -48,7 +48,7 @@ public class JavaApplication {
 
         //Channel
         //Channel
-        ChannelService channelService = new JCFChannelService();
+        ChannelService channelService = new FileChannelService();
 
         Channel notice  = channelService.create(PUBLIC, "공지", "공지 채널입니다.");
         channelService.create(ChannelType.PRIVATE, "관리", "관리 채널입니다.");
@@ -75,7 +75,7 @@ public class JavaApplication {
 
         //Message
         //Message
-        MessageService messageService = new JCFMessageService(userService, channelService);
+        MessageService messageService = new FileMessageService(userService, channelService);
 
         Message hello = messageService.create(notice.getId(), woody.getId(), "안녕하세요." );
 
@@ -100,7 +100,7 @@ public class JavaApplication {
         }
     }
 
-    UserService userService = new JCFUserService();
-    ChannelService channelService = new JCFChannelService();
-    MessageService messageService = new JCFMessageService(userService, channelService);
+    UserService userService = new FileUserService();
+    ChannelService channelService = new FileChannelService();
+    MessageService messageService = new FileMessageService(userService, channelService);
 }
