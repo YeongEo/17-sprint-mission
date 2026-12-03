@@ -1,3 +1,9 @@
+/*
+ * [로직 분리 분석]
+ * - update(): 사용자 조회 및 데이터 저장은 '저장 로직', 존재 여부 검증 및 필드 수정은 '비즈니스 로직'으로 구분
+ * - delete(): ID로 대상을 찾고 삭제 반영하는 부분은 '저장 로직', 삭제 전 존재 확인은 '비즈니스 로직'
+ */
+
 package com.sprint.mission.discodeit.service.file;
 
 import com.sprint.mission.discodeit.entity.Channel;
