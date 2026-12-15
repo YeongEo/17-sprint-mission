@@ -28,7 +28,7 @@ public class BasicUserService implements UserService {
     private final BinaryContentRepository binaryContentRepository;
 
     @Override
-    public UserDto create(UserCreateRequest request, Optional<BinaryContentCreateRequest> profile){
+    public User create(UserCreateRequest request, Optional<BinaryContentCreateRequest> profile){
         // 중복확인
         if(userRepository.existsByUsername(request.username())){
             throw new IllegalArgumentException("이미 있는 username입니다: " + request.username());
