@@ -28,7 +28,7 @@ public class BasicUserService implements UserService {
     private final BinaryContentRepository binaryContentRepository;
 
     @Override
-    public User create(UserCreateRequest request, Optional<BinaryContentCreateRequest> profile){
+    public UserDto create(UserCreateRequest request, Optional<BinaryContentCreateRequest> profile){
         // 중복확인
         if(userRepository.existsByUsername(request.username())){
             throw new IllegalArgumentException("이미 있는 username입니다: " + request.username());
@@ -100,12 +100,12 @@ public class BasicUserService implements UserService {
                 .orElseThrow(() -> new NoSuchElementException("사용자를 찾을 수 없습니다. id=" + userId));
     }
 
-    private UserDto toDto(User user){
-        boolean online = userStatusRepository.findByUserId(user.getId())
+    private UserDto toDto(User user) {
+        Boolean online = userStatusRepository.findByUserId(user.getId())
                 .map(UserStatus::isOnline)
                 .orElse(false);
+
         return new UserDto(user.getId(), user.getCreatedAt(), user.getUpdatedAt(),
                 user.getUsername(), user.getEmail(), user.getProfileId(), online);
     }
-
 }
