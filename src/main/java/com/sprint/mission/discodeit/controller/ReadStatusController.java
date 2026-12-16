@@ -18,19 +18,5 @@ import java.util.UUID;
 @RequestMapping("/api/binaryContent")
 @RequiredArgsConstructor
 public class ReadStatusController {
-    private final BinaryContentService binaryContentService;
 
-    @RequestMapping(path = "/find", method = RequestMethod.GET)
-    public ResponseEntity<BinaryContent> find(@RequestParam("binaryContentId") UUID binaryContentId){
-        BinaryContent binaryContent = binaryContentService.find(binaryContentId);
-        return ResponseEntity.ok(binaryContent);
-    }
-
-    // GET /api/binaryContent/findAllByIdIn?binaryContentIds=id1,id2
-    @RequestMapping(path = "/findAllByIdIn", method = RequestMethod.GET)
-    public ResponseEntity<List<BinaryContent>> findAllByIdIn(
-            @RequestParam("binaryContentIds") List<UUID> binaryContentIds
-    ){
-        return ResponseEntity.ok(binaryContentService.findAllByIdIn(binaryContentIds));
-    }
 }
