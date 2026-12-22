@@ -45,7 +45,7 @@ public class MessageController {
     }
 
     @DeleteMapping(path = "/{messageId}")
-    public ResponseEntity<Void> delete(@RequestParam("messageId") UUID messageId){
+    public ResponseEntity<Void> delete(@PathVariable("messageId") UUID messageId){
         messageService.delete(messageId);
         return ResponseEntity.noContent().build();
     }
