@@ -19,6 +19,10 @@ public class BinaryContent implements Serializable {
     private final String contentType;
     private final byte[] bytes;
 
+    public long getSize() {
+        return bytes.length;
+    }
+
     public BinaryContent(String fileName, String contentType, byte[] bytes){
         this.id = UUID.randomUUID();
         this.createdAt = Instant.now();

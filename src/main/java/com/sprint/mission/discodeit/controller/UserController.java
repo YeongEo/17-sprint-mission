@@ -8,6 +8,7 @@ import com.sprint.mission.discodeit.dto.UserUpdateRequest;
 import com.sprint.mission.discodeit.entity.UserStatus;
 import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.service.UserStatusService;
+import com.sprint.mission.discodeit.controller.api.UserApi;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -22,11 +23,12 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/users")
 @RequiredArgsConstructor
-public class UserController {
+public class UserController implements UserApi {
     private final UserService userService;
     private final UserStatusService userStatusService;
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Override
     public ResponseEntity<UserDto> create(
             //multipart: 본문에 userCreateRequest인 json을 꺼내 DTO로 변경
             @RequestPart("userCreateRequest") UserCreateRequest userCreateRequest,
@@ -39,12 +41,14 @@ public class UserController {
     }
 
     @GetMapping
+    @Override
     public ResponseEntity<List<UserDto>> findAll(){
         List<UserDto> users = userService.findAll();
         return ResponseEntity.ok(users);
     }
 
     @PatchMapping(path = "/{userId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Override
     public ResponseEntity<UserDto> update(
             @PathVariable("userId") UUID userId,
             @RequestPart("userUpdateRequest") UserUpdateRequest userUpdateRequest,
@@ -57,12 +61,14 @@ public class UserController {
     }
 
     @DeleteMapping(path = "/{userId}")
+    @Override
     public ResponseEntity<Void> delete(@PathVariable("userId") UUID userId){
         userService.delete(userId);
         return ResponseEntity.noContent().build();
     }
 
     @PatchMapping(path = "/{userId}/userStatus")
+    @Override
     public ResponseEntity<UserStatus> updateUserStatusByUserId(
             @PathVariable("userId") UUID userId,
             @RequestBody UserStatusUpdateRequest request
