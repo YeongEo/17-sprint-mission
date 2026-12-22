@@ -13,29 +13,28 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.UUID;
 
-@Controller
-@ResponseBody
-@RequestMapping("/api/readStatus")
+@RestController
+@RequestMapping("/api/readStatuses")
 @RequiredArgsConstructor
 public class ReadStatusController {
     private final ReadStatusService readStatusService;
 
-    @RequestMapping(path = "/create", method = RequestMethod.POST)
+    @PostMapping
     public ResponseEntity<ReadStatus> create(@RequestBody ReadStatusCreateRequest request) {
         ReadStatus created = readStatusService.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    @RequestMapping(path = "/update", method = RequestMethod.PUT)
+    @PatchMapping(path = "/{readStatusId}")
     public ResponseEntity<ReadStatus> update(
-            @RequestParam("readStatusId") UUID readStatusId,
+            @PathVariable("readStatusId") UUID readStatusId,
             @RequestBody ReadStatusUpdateRequest request
     ) {
         ReadStatus updated = readStatusService.update(readStatusId, request);
         return ResponseEntity.ok(updated);
     }
 
-    @RequestMapping(path = "/findAllByUserId", method = RequestMethod.GET)
+    @GetMapping
     public ResponseEntity<List<ReadStatus>> findAllByUserId(@RequestParam("userId") UUID userId) {
         List<ReadStatus> readStatuses = readStatusService.findAllByUserId(userId);
         return ResponseEntity.ok(readStatuses);

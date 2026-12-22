@@ -6,21 +6,19 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 import java.util.UUID;
 
-@Controller
-@ResponseBody
-@RequestMapping("/api/message")
+@RestController
+@RequestMapping("/api/messages")
 @RequiredArgsConstructor
 public class MessageController {
     private final MessageService messageService;
 
-    @RequestMapping(path = "/create", method = RequestMethod.POST, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<MessageDto> create(
             @RequestPart("messageCreateRequest") MessageCreateRequest messageCreateRequest,
             @RequestPart(value = "attachments", required = false) List<MultipartFile> attachments
@@ -31,22 +29,22 @@ public class MessageController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdMessage);
     }
 
-    @RequestMapping(path = "/findAll", method = RequestMethod.GET)
+    @GetMapping
     public ResponseEntity<List<MessageDto>> findAll(@RequestParam("channelId") UUID channelId) {
         List<MessageDto> messages = messageService.findAllByChannelId(channelId);
         return ResponseEntity.ok(messages);
     }
 
-    @RequestMapping(path = "/update", method = RequestMethod.PUT)
+    @PatchMapping(path = "/{messageId}")
     public ResponseEntity<MessageDto> update(
-            @RequestParam("messageId") UUID messageId,
+            @PathVariable("messageId") UUID messageId,
             @RequestBody MessageUpdateRequest messageUpdateRequest
     ) {
         MessageDto updateMessage = messageService.update(messageId, messageUpdateRequest);
         return ResponseEntity.ok(updateMessage);
     }
 
-    @RequestMapping(path = "/delete", method = RequestMethod.DELETE)
+    @DeleteMapping(path = "/{messageId}")
     public ResponseEntity<Void> delete(@RequestParam("messageId") UUID messageId){
         messageService.delete(messageId);
         return ResponseEntity.noContent().build();
