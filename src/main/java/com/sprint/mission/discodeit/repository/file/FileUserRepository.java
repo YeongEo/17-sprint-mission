@@ -81,7 +81,7 @@ public class FileUserRepository implements UserRepository {
 
     @Override
     public boolean existsByEmail(String email) {
-        return false;
+        return findAll().stream().anyMatch(user -> Objects.equals(user.getEmail(), email));
     }
 
     @Override
