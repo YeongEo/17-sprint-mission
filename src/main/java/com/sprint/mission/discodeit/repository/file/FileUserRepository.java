@@ -76,7 +76,7 @@ public class FileUserRepository implements UserRepository {
 
     @Override
     public boolean existsByUsername(String username) {
-        return findAll().stream().anyMatch(user -> user.getUsername().equals(username));
+        return findAll().stream().anyMatch(user -> Objects.equals(user.getUsername(), username));
     }
 
     @Override
@@ -87,7 +87,7 @@ public class FileUserRepository implements UserRepository {
     @Override
     public Optional<User> findByUsername(String username) {
         return findAll().stream()
-                .filter(user -> user.getUsername().equals(username))
+                .filter(user -> Objects.equals(user.getUsername(), username))
                 .findFirst();
     }
 }
