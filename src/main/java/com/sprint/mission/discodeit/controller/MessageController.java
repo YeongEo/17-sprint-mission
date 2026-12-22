@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.controller;
 
+import com.sprint.mission.discodeit.controller.api.MessageApi;
 import com.sprint.mission.discodeit.dto.*;
 import com.sprint.mission.discodeit.service.MessageService;
 import lombok.RequiredArgsConstructor;
@@ -15,10 +16,11 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/messages")
 @RequiredArgsConstructor
-public class MessageController {
+public class MessageController implements MessageApi {
     private final MessageService messageService;
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Override
     public ResponseEntity<MessageDto> create(
             @RequestPart("messageCreateRequest") MessageCreateRequest messageCreateRequest,
             @RequestPart(value = "attachments", required = false) List<MultipartFile> attachments
@@ -30,12 +32,14 @@ public class MessageController {
     }
 
     @GetMapping
+    @Override
     public ResponseEntity<List<MessageDto>> findAll(@RequestParam("channelId") UUID channelId) {
         List<MessageDto> messages = messageService.findAllByChannelId(channelId);
         return ResponseEntity.ok(messages);
     }
 
     @PatchMapping(path = "/{messageId}")
+    @Override
     public ResponseEntity<MessageDto> update(
             @PathVariable("messageId") UUID messageId,
             @RequestBody MessageUpdateRequest messageUpdateRequest
@@ -45,6 +49,7 @@ public class MessageController {
     }
 
     @DeleteMapping(path = "/{messageId}")
+    @Override
     public ResponseEntity<Void> delete(@PathVariable("messageId") UUID messageId){
         messageService.delete(messageId);
         return ResponseEntity.noContent().build();
