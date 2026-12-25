@@ -44,8 +44,8 @@ public class MessageController implements MessageApi {
             @PathVariable("messageId") UUID messageId,
             @RequestBody MessageUpdateRequest messageUpdateRequest
     ) {
-        MessageDto updateMessage = messageService.update(messageId, messageUpdateRequest);
-        return ResponseEntity.ok(updateMessage);
+        MessageDto updatedMessage = messageService.update(messageId, messageUpdateRequest);
+        return ResponseEntity.ok(updatedMessage);
     }
 
     @DeleteMapping(path = "/{messageId}")

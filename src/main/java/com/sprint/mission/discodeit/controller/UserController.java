@@ -35,9 +35,9 @@ public class UserController implements UserApi {
             @RequestPart(value = "profile", required = false) MultipartFile profile
     ){
         Optional<BinaryContentCreateRequest> profileRequest = BinaryContentRequestConverter.toRequest(profile);
-        UserDto createUser = userService.create(userCreateRequest, profileRequest);
+        UserDto createdUser = userService.create(userCreateRequest, profileRequest);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(createUser);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
     }
 
     @GetMapping
@@ -54,9 +54,9 @@ public class UserController implements UserApi {
             @RequestPart("userUpdateRequest") UserUpdateRequest userUpdateRequest,
             @RequestPart(value = "profile", required = false) MultipartFile profile
     ){
-        Optional<BinaryContentCreateRequest> profilRequest = BinaryContentRequestConverter.toRequest(profile);
-        UserDto updateUser = userService.update(userId, userUpdateRequest, profilRequest);
-        return ResponseEntity.ok(updateUser);
+        Optional<BinaryContentCreateRequest> profileRequest = BinaryContentRequestConverter.toRequest(profile);
+        UserDto updatedUser = userService.update(userId, userUpdateRequest, profileRequest);
+        return ResponseEntity.ok(updatedUser);
 
     }
 

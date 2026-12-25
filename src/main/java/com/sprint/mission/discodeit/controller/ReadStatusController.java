@@ -2,6 +2,7 @@ package com.sprint.mission.discodeit.controller;
 
 import com.sprint.mission.discodeit.controller.api.ReadStatusApi;
 import com.sprint.mission.discodeit.dto.ReadStatusCreateRequest;
+import com.sprint.mission.discodeit.dto.ReadStatusDto;
 import com.sprint.mission.discodeit.dto.ReadStatusUpdateRequest;
 import com.sprint.mission.discodeit.entity.ReadStatus;
 import com.sprint.mission.discodeit.service.ReadStatusService;
@@ -22,25 +23,27 @@ public class ReadStatusController implements ReadStatusApi {
 
     @PostMapping
     @Override
-    public ResponseEntity<ReadStatus> create(@RequestBody ReadStatusCreateRequest request) {
+    public ResponseEntity<ReadStatusDto> create(@RequestBody ReadStatusCreateRequest request) {
         ReadStatus created = readStatusService.create(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+        return ResponseEntity.status(HttpStatus.CREATED).body(ReadStatusDto.from(created));
     }
 
     @PatchMapping(path = "/{readStatusId}")
     @Override
-    public ResponseEntity<ReadStatus> update(
+    public ResponseEntity<ReadStatusDto> update(
             @PathVariable("readStatusId") UUID readStatusId,
             @RequestBody ReadStatusUpdateRequest request
     ) {
         ReadStatus updated = readStatusService.update(readStatusId, request);
-        return ResponseEntity.ok(updated);
+        return ResponseEntity.ok(ReadStatusDto.from(updated));
     }
 
     @GetMapping
     @Override
-    public ResponseEntity<List<ReadStatus>> findAllByUserId(@RequestParam("userId") UUID userId) {
-        List<ReadStatus> readStatuses = readStatusService.findAllByUserId(userId);
+    public ResponseEntity<List<ReadStatusDto>> findAllByUserId(@RequestParam("userId") UUID userId) {
+        List<ReadStatusDto> readStatuses = readStatusService.findAllByUserId(userId).stream()
+                .map(ReadStatusDto::from)
+                .toList();
         return ResponseEntity.ok(readStatuses);
     }
 }
